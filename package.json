@@ -1,6 +1,6 @@
 {
 	"name": "ultravisor-auth-beacon",
-	"version": "1.0.4",
+	"version": "1.0.5",
 	"description": "Optional Ultravisor beacon that advertises the Authentication capability — login, session validation, beacon-join admission. Pluggable AuthProvider for custom backends (LDAP, OAuth, custom DBs).",
 	"main": "source/UltravisorAuthBeacon.cjs",
 	"files": [
@@ -39,11 +39,11 @@
 	"author": "Steven Velozo <steven@velozo.com>",
 	"license": "MIT",
 	"dependencies": {
-		"ultravisor-beacon": "^1.0.1"
+		"ultravisor-beacon": "^1.0.8"
 	},
 	"devDependencies": {
 		"mocha": "^10.4.0",
-		"quackage": "^1.2.3"
+		"quackage": "^1.3.1"
 	},
 	"retoldBeacon": {
 		"displayName": "Ultravisor Auth Beacon",

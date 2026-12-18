@@ -69,7 +69,7 @@ The beacon's provider (`UltravisorAuthBeacon-Provider.cjs`) declares the followi
 | `AUTH_ValidateSession` | `SessionToken` (req), `RequestingBeacon` | `{ Valid: true, UserContext, ExpiresAt }` |
 | `AUTH_Logout` | `SessionToken` (req), `RequestingBeacon` | `{ Success: true }` |
 | `AUTH_AuthorizeAction` | `SessionToken` (req), `Capability` (req), `Action` (req) | `{ Allowed: true \| false, Reason }` |
-| `AUTH_ValidateBeaconJoin` | `BeaconName` (req), `JoinSecret` (req), `Capabilities` | `{ Allowed: true \| false, Reason }` |
+| `AUTH_ValidateBeaconJoin` | `BeaconName` (req), `JoinSecret`, `Capabilities`, `SessionUser` (`{ LoginID, IDUser, Roles }`, session joins only) | `{ Allowed: true \| false, Reason }` |
 
 `Method` is an authentication-method hint (`password` / `totp` / `oauth` / provider-defined). `RequestingBeacon` is an optional `{ Name, BeaconID, UserAgent? }` object identifying which beacon's web app initiated the request - it is informational only and is captured in the audit log.
 

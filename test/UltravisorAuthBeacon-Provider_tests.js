@@ -325,6 +325,41 @@ suite
 
 				test
 				(
+					'AUTH_ValidateBeaconJoin should pass SessionUser to the provider, and only an object',
+					async function ()
+					{
+						let tmpCalls = [];
+						_Auth.validateBeaconJoin = async function (pName, pSecret, pCapabilities, pSessionUser)
+						{
+							tmpCalls.push([ pName, pSecret, pCapabilities, pSessionUser ]);
+							return { Allowed: true, Reason: '' };
+						};
+						let tmpUser = { LoginID: 'alice', IDUser: 7, Roles: [ 'user' ] };
+						await dispatch(_Provider, 'AUTH_ValidateBeaconJoin', { BeaconName: 'b1', JoinSecret: '', SessionUser: tmpUser });
+						await dispatch(_Provider, 'AUTH_ValidateBeaconJoin', { BeaconName: 'b1', JoinSecret: 'shared', SessionUser: 'alice' });
+						await dispatch(_Provider, 'AUTH_ValidateBeaconJoin', { BeaconName: 'b1' });
+						libAssert.deepStrictEqual(tmpCalls,
+							[
+								[ 'b1', '', [], tmpUser ],
+								[ 'b1', 'shared', [], null ],
+								[ 'b1', '', [], null ]
+							]);
+					}
+				);
+
+				test
+				(
+					'AUTH_ValidateBeaconJoin on a session refuses with a provider that only knows secrets',
+					async function ()
+					{
+						let tmpDispatch = await dispatch(_Provider, 'AUTH_ValidateBeaconJoin',
+							{ BeaconName: 'b1', JoinSecret: '', SessionUser: { LoginID: 'alice', IDUser: 7, Roles: [] } });
+						libAssert.strictEqual(tmpDispatch.Result.Outputs.Allowed, false);
+					}
+				);
+
+				test
+				(
 					'AUTH_CreateUser + AUTH_GetUser + AUTH_DeleteUser should round-trip',
 					async function ()
 					{

@@ -61,7 +61,7 @@ Ultravisor's status surface reads `UserManagement` to decide whether to show in-
 
 ## Beacon-Join Admission
 
-In non-promiscuous mode, Ultravisor asks the auth beacon to vet *other* beacons before they join the mesh. `AUTH_ValidateBeaconJoin` calls `validateBeaconJoin(BeaconName, JoinSecret, Capabilities)` and returns `{ Allowed, Reason }`.
+In non-promiscuous mode, Ultravisor asks the auth beacon to vet *other* beacons before they join the mesh. `AUTH_ValidateBeaconJoin` calls `validateBeaconJoin(BeaconName, JoinSecret, Capabilities, SessionUser)` and returns `{ Allowed, Reason }`. `SessionUser` is set only when the hub judges the join on the beacon's logged-in session (`UltravisorBeaconJoinViaSession`); the secret is empty then.
 
 The base-class default is **deny** - a provider must explicitly opt in, either by checking a shared secret or by maintaining a per-beacon allowlist. Both built-in providers implement the shared-secret approach and compare the presented secret against their configured `BeaconJoinSecret` using `crypto.timingSafeEqual`, after a length check.
 

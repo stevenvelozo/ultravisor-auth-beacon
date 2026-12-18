@@ -41,8 +41,10 @@
  *   authorize(pUserContext, pCapability, pAction)
  *     → { Allowed: true | false, Reason: '' }
  *
- *   validateBeaconJoin(pBeaconName, pJoinSecret, pBeaconCapabilities)
+ *   validateBeaconJoin(pBeaconName, pJoinSecret, pBeaconCapabilities, pSessionUser)
  *     → { Allowed: true | false, Reason: '' }
+ *     pSessionUser is set ({ LoginID, IDUser, Roles }) when the hub judges
+ *     the join on the beacon's logged-in session; pJoinSecret is '' then.
  *
  * Every UserContext is opaque to the beacon — you can stash whatever
  * extra fields your authorization logic needs. Roles is conventional
@@ -146,9 +148,11 @@ class AuthProviderBase
 	 * @param {string}   pBeaconName
 	 * @param {string}   pJoinSecret
 	 * @param {string[]} pBeaconCapabilities
+	 * @param {object}   [pSessionUser] - { LoginID, IDUser, Roles } when the hub
+	 *   judges the join on the beacon's logged-in session (pJoinSecret is '' then)
 	 * @returns {Promise<object>} {Allowed, Reason}
 	 */
-	async validateBeaconJoin(pBeaconName, pJoinSecret, pBeaconCapabilities)
+	async validateBeaconJoin(pBeaconName, pJoinSecret, pBeaconCapabilities, pSessionUser)
 	{
 		return { Allowed: false, Reason: 'AuthProviderBase: validateBeaconJoin not implemented' };
 	}

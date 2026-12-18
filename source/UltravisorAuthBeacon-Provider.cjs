@@ -86,8 +86,9 @@ class UltravisorAuthBeaconProvider extends libBeaconCapabilityProvider
 				SettingsSchema:
 				[
 					{ Name: 'BeaconName',   DataType: 'String', Required: true },
-					{ Name: 'JoinSecret',   DataType: 'String', Required: true },
-					{ Name: 'Capabilities', DataType: 'Array',  Required: false }
+					{ Name: 'JoinSecret',   DataType: 'String', Required: false },
+					{ Name: 'Capabilities', DataType: 'Array',  Required: false },
+					{ Name: 'SessionUser',  DataType: 'Object', Required: false }
 				]
 			},
 			// User management — optional, only meaningful if the
@@ -392,8 +393,9 @@ class UltravisorAuthBeaconProvider extends libBeaconCapabilityProvider
 
 	async _handleValidateBeaconJoin(pSettings)
 	{
+		let tmpSessionUser = (pSettings.SessionUser && typeof pSettings.SessionUser === 'object') ? pSettings.SessionUser : null;
 		let tmpResult = await this._AuthProvider.validateBeaconJoin(
-			pSettings.BeaconName, pSettings.JoinSecret, pSettings.Capabilities || []);
+			pSettings.BeaconName, pSettings.JoinSecret || '', pSettings.Capabilities || [], tmpSessionUser);
 		return tmpResult || { Allowed: false, Reason: 'validateBeaconJoin returned nothing' };
 	}
 

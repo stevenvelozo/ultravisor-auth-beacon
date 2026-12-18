@@ -96,9 +96,11 @@ Decide whether a `(user, capability, action)` tuple is allowed. `pUserContext` i
 
 **Default policy: any authenticated user can do anything** (and `null` context is denied with `Reason: 'No session'`). Override to layer on roles, ABAC, or capability-scoped allowlists. The beacon resolves the session before calling `authorize()`, so you receive a real `UserContext`, not just a token.
 
-### `validateBeaconJoin(pBeaconName, pJoinSecret, pBeaconCapabilities)`
+### `validateBeaconJoin(pBeaconName, pJoinSecret, pBeaconCapabilities, pSessionUser)`
 
 Decide whether *another* beacon may join the mesh (non-promiscuous mode).
+
+When the hub runs with `UltravisorBeaconJoinViaSession`, a beacon that logged in is judged on that login: `pSessionUser` is `{ LoginID, IDUser, Roles }` from the beacon's session and `pJoinSecret` is `''`. Otherwise `pSessionUser` is `null`. A provider that only checks a secret refuses session joins, because the secret is empty.
 
 ```javascript
 { Allowed: true | false, Reason: '' }
